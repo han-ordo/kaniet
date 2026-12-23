@@ -6,258 +6,394 @@
 <title>Какая Каниет?</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
 * { box-sizing: border-box; }
+
+:root {
+  --paper: #f5f0e8;
+  --ink: #29241f;
+  --muted: #756b60;
+  --accent: #a74b39;
+  --line: #ded5c8;
+  --white: #fffaf3;
+  --dark: #282821;
+}
 
 body {
   margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Manrope", "Segoe UI", sans-serif;
   min-height: 100vh;
-  font-family: "Segoe UI", Arial, sans-serif;
-  color: #292532;
-  background:
-    radial-gradient(ellipse at 10% 10%, #f6d7e5 0%, transparent 45%),
-    radial-gradient(ellipse at 90% 90%, #d8cdf8 0%, transparent 45%),
-    #f8f5fa;
-  display: grid;
-  place-items: center;
-  padding: 24px;
 }
 
-.app {
-  width: min(100%, 580px);
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .13;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.3' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.shell {
+  max-width: 1000px;
+  margin: auto;
+  padding: 28px 24px;
+  position: relative;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 0 0 18px 4px;
+  gap: 12px;
+  font-weight: 800;
   font-size: 13px;
-  font-weight: 700;
   letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #70567b;
 }
 
-.logo {
-  width: 34px;
-  height: 34px;
+.mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #513b63;
-  color: white;
-  border-radius: 11px;
-  font-size: 19px;
+  background: var(--accent);
+  color: var(--white);
+  font: italic 28px Georgia, serif;
 }
 
-.card {
-  background: rgba(255,255,255,.88);
-  border: 1px solid rgba(255,255,255,.95);
-  border-radius: 28px;
-  padding: clamp(24px, 5vw, 42px);
-  box-shadow: 0 18px 60px rgba(75, 45, 96, .12);
+.edition, .eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.edition { color: var(--muted); }
+
+main {
+  padding: 42px 0;
+  min-height: 65vh;
 }
 
 .hero {
-  height: 170px;
-  overflow: hidden;
-  position: relative;
-  border-radius: 18px;
-  background: linear-gradient(130deg, #efbdd3, #c6b5eb);
   display: grid;
-  place-items: center;
-  margin-bottom: 28px;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 36px;
+  align-items: center;
+  padding: 28px 0 36px;
 }
 
-.orbit {
-  position: absolute;
-  width: 220px;
-  height: 220px;
-  border: 1px solid rgba(255,255,255,.55);
-  border-radius: 50%;
-}
+.eyebrow { color: var(--accent); }
 
-.orbit.two { width: 300px; height: 300px; }
-.orbit.three { width: 380px; height: 380px; }
-
-.monogram {
-  z-index: 1;
-  width: 100px;
-  height: 100px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: rgba(255,255,255,.45);
-  border: 1px solid rgba(255,255,255,.8);
-  box-shadow: 0 8px 30px #8c629633;
-  font-family: Georgia, serif;
-  font-size: 64px;
-  color: #593a64;
-}
-
-h1, h2 {
+h1, h2, h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 500;
   margin: 0;
-  line-height: 1.15;
-  letter-spacing: -1.5px;
 }
 
 h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(38px, 8vw, 56px);
+  font-size: clamp(48px, 8vw, 88px);
+  line-height: 1.02;
+  letter-spacing: -4px;
+  margin: 18px 0;
+}
+
+h1 em {
+  color: var(--accent);
   font-weight: 500;
 }
 
-h2 { font-size: clamp(25px, 5vw, 34px); }
+h2 {
+  font-size: clamp(29px, 5vw, 48px);
+  line-height: 1.16;
+  letter-spacing: -1.5px;
+}
 
 p {
-  color: #6c6572;
-  line-height: 1.6;
+  color: var(--muted);
+  line-height: 1.7;
   font-size: 16px;
 }
 
-.tag {
-  display: inline-block;
+.art {
+  background: #b55e46;
+  border-radius: 48% 48% 8px 8px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  position: relative;
+}
+
+.art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.art-caption {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  color: #fff2db;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0;
+}
+
+.pill {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 8px 13px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
-  color: #825e90;
-  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+button, input {
+  font: inherit;
 }
 
 button {
-  font: inherit;
   cursor: pointer;
-  transition: transform .18s, background .18s, box-shadow .18s;
+  transition: transform .18s, background .18s, border-color .18s;
 }
 
-button:focus-visible {
-  outline: 3px solid #9266bd;
+button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
-.primary {
+button:hover { transform: translateY(-2px); }
+
+.btn {
   border: 0;
-  border-radius: 14px;
-  padding: 16px 22px;
-  background: #513b63;
-  color: white;
-  font-weight: 600;
-  width: 100%;
-  margin-top: 12px;
+  border-radius: 8px;
+  padding: 15px 22px;
+  background: var(--dark);
+  color: var(--white);
+  font-weight: 700;
 }
 
-.primary:hover {
-  background: #654875;
-  transform: translateY(-2px);
+.btn:hover { background: #454238; }
+
+.secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
 }
 
-.progress-label {
+.secondary:hover { background: #e9e0d3; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.panel {
+  max-width: 720px;
+  margin: auto;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(22px, 5vw, 42px);
+  box-shadow: 0 14px 40px #48351c0a;
+}
+
+.progress-info {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
-  color: #766880;
-  font-weight: 600;
-  margin-bottom: 10px;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
 }
 
 .track {
-  height: 7px;
-  background: #eae3ee;
-  border-radius: 20px;
+  height: 5px;
+  background: var(--line);
+  border-radius: 8px;
   overflow: hidden;
   margin-bottom: 32px;
 }
 
 .fill {
   height: 100%;
-  background: linear-gradient(90deg, #cd8daf, #9370c1);
-  border-radius: 20px;
-  transition: width .3s ease;
+  background: var(--accent);
+  transition: width .3s;
+}
+
+.category {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
 }
 
 .options {
   display: grid;
-  gap: 12px;
-  margin-top: 24px;
+  gap: 10px;
+  margin-top: 26px;
 }
 
 .option {
+  text-align: left;
   display: flex;
   align-items: center;
-  text-align: left;
   gap: 14px;
-  padding: 16px;
-  border: 1px solid #e2d9e7;
-  border-radius: 15px;
-  background: #fff;
-  color: #302936;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 15px;
+  border-radius: 10px;
+  line-height: 1.45;
 }
 
-.option:hover {
-  border-color: #a786bd;
-  background: #f7f0fa;
-  transform: translateY(-2px);
+.option:hover, .option.selected {
+  background: #f1e4d7;
+  border-color: var(--accent);
 }
 
 .letter {
-  flex: 0 0 32px;
-  height: 32px;
   display: grid;
   place-items: center;
-  border-radius: 9px;
-  background: #eee5f3;
-  color: #654975;
+  flex: 0 0 32px;
+  height: 32px;
+  background: #e9dfd1;
+  border-radius: 50%;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
+  color: var(--accent);
 }
 
 .back {
   background: none;
   border: 0;
-  color: #75627f;
+  color: var(--muted);
   padding: 0;
   margin-top: 22px;
   font-size: 14px;
 }
 
-.score {
-  width: 155px;
-  height: 155px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  margin: 12px auto 26px;
-  background: conic-gradient(#9264b1 var(--score), #eee6f2 0);
-}
-
-.score-inner {
-  width: 132px;
-  height: 132px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #fff;
-  font-size: 36px;
-  font-weight: 700;
-  color: #513b63;
+.small {
+  font-size: 13px;
+  color: var(--muted);
 }
 
 .result { text-align: center; }
 
-.note {
-  font-size: 13px;
-  color: #82788a;
-  text-align: center;
+.ring {
+  width: 170px;
+  height: 170px;
+  margin: 24px auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--accent) var(--percent), var(--line) 0);
+}
+
+.ring-inner {
+  width: 146px;
+  height: 146px;
+  border-radius: 50%;
+  background: var(--white);
+  display: grid;
+  place-items: center;
+  font: 500 42px Georgia, serif;
+}
+
+.breakdown {
+  margin-top: 28px;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+details {
+  text-align: left;
   margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
 }
 
-.enter {
-  animation: appear .3s ease both;
+summary { cursor: pointer; font-weight: 700; }
+
+.review {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
 }
 
-@keyframes appear {
+.linkbox {
+  width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 13px;
+  color: var(--ink);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.secret {
+  font-size: 9px;
+  opacity: .58;
+  letter-spacing: .6px;
+}
+
+.enter { animation: enter .3s ease both; }
+
+@keyframes enter {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 680px) {
+  .shell { padding: 18px 16px; }
+  main { padding: 24px 0; }
+  .hero { grid-template-columns: 1fr; gap: 22px; padding: 0; }
+  .art { max-height: 240px; aspect-ratio: auto; border-radius: 12px; }
+  .art svg { height: 240px; }
+  h1 { letter-spacing: -2px; }
+  .edition { font-size: 9px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -270,167 +406,451 @@ button:focus-visible {
 </head>
 
 <body>
-<main class="app">
-  <div class="brand">
-    <span class="logo">K</span>
-    каниет · Personality quiz
-  </div>
+<div class="shell">
+  <header>
+    <div class="brand">
+      <span class="mark">К</span>
+      KANIYET
+    </div>
+    <span class="edition">Personality edition</span>
+  </header>
 
-  <section class="card" id="card" aria-live="polite"></section>
-  <div class="note">Развлекательный тест · Сделано с душой</div>
-</main>
+  <main id="app" aria-live="polite"></main>
+
+  <footer>
+    <span>Сделал Муслим</span>
+    <span class="secret">коч братан</span>
+  </footer>
+</div>
 
 <script>
 const questions = [
   {
-    text: "Какая Каниет в компании друзей?",
+    category: "Характер",
+    text: "Когда тебя совсем не понимают, что ты делаешь?",
     answers: [
-      ["Душа компании, постоянно смеётся", 100],
-      ["Спокойная и любит слушать", 70],
-      ["Сначала стесняется, потом раскрывается", 85]
+      "Пытаюсь объяснить ещё раз, если человек важен",
+      "Замыкаюсь и ухожу в себя",
+      "Перевожу всё в шутку",
+      "Делаю вид, что мне безразлично"
     ]
   },
   {
-    text: "Как Каниет реагирует на комплименты?",
+    category: "Чувства",
+    text: "Что для тебя страшнее потерять?",
     answers: [
-      ["Улыбается и благодарит", 90],
-      ["Смущается и краснеет", 100],
-      ["Делает вид, что ей всё равно", 60]
+      "Человека, которому доверяю",
+      "Свободу быть собой",
+      "Воспоминания о счастливых моментах",
+      "Веру в собственные силы"
     ]
   },
   {
-    text: "Какой отдых ей ближе?",
+    category: "Моральный выбор",
+    text: "Близкий друг сделал что-то несправедливое. Как поступишь?",
     answers: [
-      ["Прогулка с друзьями", 95],
-      ["Уютный вечер дома", 80],
-      ["Что-нибудь неожиданное", 100]
+      "Скажу ему прямо, что он неправ",
+      "Сначала выслушаю его версию",
+      "Поддержу его, а разговор оставлю на потом",
+      "Отдалюсь, если это нарушает мои принципы"
     ]
   },
   {
-    text: "Что она делает, когда ей грустно?",
+    category: "Воображение",
+    text: "Если бы можно было прожить один день заново, какой бы ты выбрала?",
     answers: [
-      ["Рассказывает близкому человеку", 95],
-      ["Слушает музыку в одиночестве", 85],
-      ["Пытается отвлечься и шутит", 75]
+      "День, когда была по-настоящему счастлива",
+      "День, в который я совершила ошибку",
+      "День встречи с важным человеком",
+      "Обычный день из детства"
     ]
   },
   {
-    text: "Какая Каниет в переписке?",
+    category: "Доверие",
+    text: "Что для тебя является настоящим предательством?",
     answers: [
-      ["Отправляет мемы и много сообщений", 100],
-      ["Пишет коротко и по делу", 65],
-      ["Иногда пропадает, потом возвращается", 85]
+      "Разгласить доверенный секрет",
+      "Обмануть ради собственной выгоды",
+      "Исчезнуть в трудный момент",
+      "Обсуждать меня за спиной"
     ]
   },
   {
-    text: "Что больше всего ценит Каниет?",
+    category: "Характер",
+    text: "Какую сторону тебя люди чаще всего понимают неправильно?",
     answers: [
-      ["Дружбу и искренность", 100],
-      ["Свободу и личное пространство", 85],
-      ["Яркие впечатления", 90]
+      "Моё молчание принимают за холодность",
+      "Мою улыбку принимают за вечное счастье",
+      "Мою прямоту принимают за грубость",
+      "Мою доброту принимают за слабость"
+    ]
+  },
+  {
+    category: "Моральный выбор",
+    text: "Правда может разрушить важные отношения. Что ближе тебе?",
+    answers: [
+      "Скажу правду, даже если будет больно",
+      "Подберу момент и скажу мягко",
+      "Сначала пойму, кому эта правда поможет",
+      "Могу промолчать, если правда только навредит"
+    ]
+  },
+  {
+    category: "Красота",
+    text: "Какой момент кажется тебе самым красивым?",
+    answers: [
+      "Ночной город после дождя",
+      "Тихий рассвет у воды",
+      "Смех близких за одним столом",
+      "Снег в полной тишине"
+    ]
+  },
+  {
+    category: "Отношения",
+    text: "Что заставляет тебя почувствовать близость с человеком?",
+    answers: [
+      "Он помнит маленькие детали обо мне",
+      "С ним можно молчать без неловкости",
+      "Он честен со мной даже в сложном",
+      "Он остаётся рядом, когда мне плохо"
+    ]
+  },
+  {
+    category: "Тайные мысли",
+    text: "Какую мысль ты чаще скрываешь от окружающих?",
+    answers: [
+      "Мне тоже хочется, чтобы обо мне заботились",
+      "Иногда я сомневаюсь в своих решениях",
+      "Я боюсь разочаровать близких",
+      "Мне нужно больше времени наедине с собой"
+    ]
+  },
+  {
+    category: "Моральный выбор",
+    text: "Тебе дали возможность узнать чужую тайну. Никто не узнает, что ты прочитала её. Что выберешь?",
+    answers: [
+      "Не буду читать, это чужая граница",
+      "Мне будет любопытно, но я остановлюсь",
+      "Прочитаю, если это касается меня",
+      "Решение зависит от того, кому принадлежит тайна"
+    ]
+  },
+  {
+    category: "Воображение",
+    text: "Если бы твой характер был местом, чем бы он был?",
+    answers: [
+      "Тёплая библиотека поздним вечером",
+      "Город с яркими огнями и шумными улицами",
+      "Горы с прохладным ветром",
+      "Сад, скрытый от посторонних"
+    ]
+  },
+  {
+    category: "Чувства",
+    text: "Как ты обычно переживаешь обиду?",
+    answers: [
+      "Говорю человеку, что меня задело",
+      "Мне нужно время, чтобы успокоиться",
+      "Снаружи всё нормально, внутри долго думаю",
+      "Стараюсь отпустить, но помню ситуацию"
+    ]
+  },
+  {
+    category: "Моральный выбор",
+    text: "Если бы ты могла изменить одно правило в отношениях между людьми, какое?",
+    answers: [
+      "Люди должны говорить о своих чувствах прямо",
+      "Никто не должен требовать прощения",
+      "Каждый должен отвечать за свои обещания",
+      "Люди должны уважать чужие границы"
+    ]
+  },
+  {
+    category: "Красота",
+    text: "Какой комплимент запомнился бы тебе надолго?",
+    answers: [
+      "Рядом с тобой можно быть собой",
+      "У тебя необычный взгляд на мир",
+      "Твоя улыбка делает день теплее",
+      "Ты сильнее, чем сама думаешь"
     ]
   }
 ];
 
-const card = document.getElementById("card");
-let current = 0;
-let selected = [];
+const app = document.getElementById("app");
+const letters = ["А", "Б", "В", "Г"];
+let mode = "quiz";
+let index = 0;
+let answers = [];
+let reference = null;
 
 function render(html) {
-  card.innerHTML = html;
-  card.classList.remove("enter");
-  void card.offsetWidth;
-  card.classList.add("enter");
+  app.innerHTML = `<div class="enter">${html}</div>`;
+}
+
+function artwork() {
+  return `
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 340 420" preserveAspectRatio="xMidYMid slice"
+           xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#d49170"/>
+            <stop offset="1" stop-color="#8d3d32"/>
+          </linearGradient>
+        </defs>
+        <rect width="340" height="420" fill="url(#bg)"/>
+        <circle cx="170" cy="145" r="87" fill="#f1cc9e"/>
+        <g fill="none" stroke="#f8dfbc" stroke-width="1.3" opacity=".75">
+          <ellipse cx="170" cy="145" rx="102" ry="104"/>
+          <ellipse cx="170" cy="145" rx="116" ry="117"/>
+          <ellipse cx="170" cy="145" rx="130" ry="130"/>
+        </g>
+        <path d="M-20 362 Q70 210 170 313 T360 240 L360 440 H-20Z"
+              fill="#65372e"/>
+        <g fill="none" stroke="#eac49e" stroke-width="1.5" opacity=".8">
+          <path d="M-20 380 Q75 225 170 330 T360 260"/>
+          <path d="M-20 392 Q75 237 170 342 T360 272"/>
+          <path d="M-20 404 Q75 249 170 354 T360 284"/>
+          <path d="M-20 416 Q75 261 170 366 T360 296"/>
+          <path d="M-20 428 Q75 273 170 378 T360 308"/>
+        </g>
+        <text x="170" y="205" text-anchor="middle"
+              font-family="Georgia,serif" font-style="italic"
+              font-size="150" fill="#713e32">К</text>
+      </svg>
+      <span class="art-caption">01 / CHARACTER STUDY</span>
+    </div>`;
 }
 
 function home() {
-  current = 0;
-  selected = [];
+  index = 0;
+  answers = [];
+  mode = "quiz";
+
+  const hasKey = Boolean(reference);
 
   render(`
-    <div class="hero" aria-hidden="true">
-      <div class="orbit"></div>
-      <div class="orbit two"></div>
-      <div class="orbit three"></div>
-      <div class="monogram">К</div>
-    </div>
-    <span class="tag">Тест о Каниет</span>
-    <h1>Какая Каниет?</h1>
-    <p>Ты хорошо знаешь Каниет? Ответь на 6 вопросов о её характере
-    и посмотри, какой образ у тебя получился.</p>
-    <button class="primary" onclick="showQuestion()">Начать тест →</button>
-  `);
-}
-
-function showQuestion() {
-  const q = questions[current];
-  const progress = ((current + 1) / questions.length) * 100;
-
-  render(`
-    <div class="progress-label">
-      <span>Вопрос ${current + 1} из ${questions.length}</span>
-      <span>${Math.round(progress)}%</span>
-    </div>
-    <div class="track">
-      <div class="fill" style="width:${progress}%"></div>
-    </div>
-    <h2>${q.text}</h2>
-    <div class="options">
-      ${q.answers.map((answer, i) => `
-        <button class="option" onclick="choose(${i})">
-          <span class="letter">${String.fromCharCode(65 + i)}</span>
-          <span>${answer[0]}</span>
-        </button>
-      `).join("")}
-    </div>
-    ${current > 0 ? `<button class="back" onclick="goBack()">← Назад</button>` : ""}
-  `);
-}
-
-function choose(index) {
-  selected[current] = questions[current].answers[index][1];
-  current++;
-
-  if (current < questions.length) {
-    showQuestion();
-  } else {
-    showResult();
-  }
-}
-
-function goBack() {
-  if (current > 0) {
-    current--;
-    selected.pop();
-    showQuestion();
-  }
-}
-
-function showResult() {
-  const score = Math.round(
-    selected.reduce((sum, value) => sum + value, 0) / questions.length
-  );
-
-  const title = score >= 90
-    ? "Очень яркий образ"
-    : score >= 80
-    ? "Тёплый и интересный образ"
-    : "Спокойный образ";
-
-  render(`
-    <div class="result">
-      <span class="tag">Твой результат</span>
-      <div class="score" style="--score:${score}%">
-        <div class="score-inner">${score}%</div>
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Тест о характере</span>
+        <h1>Какая <em>Каниет?</em></h1>
+        <p>Насколько хорошо ты знаешь Каниет?
+        Выбери ответы на вопросы о чувствах, доверии,
+        красоте и сложных решениях.</p>
+        <div class="stats">
+          <span class="pill">15 вопросов</span>
+          <span class="pill">3–5 минут</span>
+          <span class="pill">Личный результат</span>
+        </div>
+        ${hasKey ? `
+          <button class="btn" onclick="start('quiz')">
+            Начать тест →
+          </button>
+        ` : `
+          <p class="small">Каниет, сначала создай свои ответы.
+          После этого получишь ссылку для друзей.</p>
+          <button class="btn" onclick="start('owner')">
+            Я Каниет · настроить ответы →
+          </button>
+        `}
       </div>
-      <h2>${title}</h2>
-      <p>Такой результат получился из твоих ответов о Каниет.
-      Процент рассчитан по условным баллам теста.</p>
-      <button class="primary" onclick="home()">Пройти заново ↻</button>
-    </div>
+      ${artwork()}
+    </section>
+    ${hasKey ? `
+      <button class="back" onclick="start('owner')">
+        Настроить ответы Каниет заново
+      </button>
+    ` : ""}
   `);
 }
 
+function start(newMode) {
+  mode = newMode;
+  index = 0;
+  answers = [];
+  question();
+}
+
+function question() {
+  const q = questions[index];
+  const progress = Math.round((index / questions.length) * 100);
+
+  render(`
+    <section class="panel">
+      <div class="progress-info">
+        <span>${mode === "owner" ? "Ответы Каниет" : "Твой тест"}</span>
+        <span>${index + 1} / ${questions.length}</span>
+      </div>
+
+      <div class="track">
+        <div class="fill" style="width:${progress}%"></div>
+      </div>
+
+      <span class="category">${q.category}</span>
+      <h2>${q.text}</h2>
+
+      <div class="options">
+        ${q.answers.map((a, i) => `
+          <button class="option ${answers[index] === i ? "selected" : ""}"
+                  onclick="choose(${i})">
+            <span class="letter">${letters[i]}</span>
+            <span>${a}</span>
+          </button>
+        `).join("")}
+      </div>
+
+      <button class="back" onclick="previous()">← Назад</button>
+    </section>
+  `);
+}
+
+function choose(answer) {
+  answers[index] = answer;
+  index++;
+
+  if (index < questions.length) {
+    question();
+  } else if (mode === "owner") {
+    reference = [...answers];
+    sharePage();
+  } else {
+    result();
+  }
+}
+
+function previous() {
+  if (index === 0) {
+    home();
+    return;
+  }
+  index--;
+  question();
+}
+
+function makeLink() {
+  const url = new URL(location.href);
+  url.hash = "answers=" + reference.join("");
+  return url.href;
+}
+
+function sharePage() {
+  render(`
+    <section class="panel">
+      <span class="eyebrow">Готово</span>
+      <h2>Ответы сохранены в ссылке</h2>
+      <p>Скопируй ссылку и отправь её друзьям.
+      Они смогут пройти тест и сравнить свои ответы с твоими.</p>
+
+      <input class="linkbox" id="shareLink" readonly>
+      <div class="actions">
+        <button class="btn" onclick="copyLink()">Скопировать ссылку</button>
+        <button class="btn secondary" onclick="home()">На главную</button>
+      </div>
+      <p class="small" id="copyStatus">
+        Ответы содержатся в ссылке. Отправляй её тем, кому доверяешь.
+      </p>
+    </section>
+  `);
+
+  document.getElementById("shareLink").value = makeLink();
+}
+
+async function copyLink() {
+  const input = document.getElementById("shareLink");
+  const status = document.getElementById("copyStatus");
+
+  try {
+    await navigator.clipboard.writeText(input.value);
+    status.textContent = "Ссылка скопирована!";
+  } catch {
+    input.focus();
+    input.select();
+    status.textContent = "Нажми Ctrl + C, чтобы скопировать ссылку.";
+  }
+}
+
+function result() {
+  const matches = answers.filter((a, i) => a === reference[i]).length;
+  const percent = Math.round(matches / questions.length * 100);
+
+  let title = "Есть что узнать";
+  if (percent >= 90) title = "Почти полное совпадение";
+  else if (percent >= 70) title = "Ты хорошо знаешь Каниет";
+  else if (percent >= 45) title = "Ты многое замечаешь";
+  else if (percent >= 20) title = "Некоторые ответы совпали";
+
+  const categories = {};
+
+  questions.forEach((q, i) => {
+    if (!categories[q.category]) {
+      categories[q.category] = { total: 0, matches: 0 };
+    }
+    categories[q.category].total++;
+    if (answers[i] === reference[i]) categories[q.category].matches++;
+  });
+
+  render(`
+    <section class="panel result">
+      <span class="eyebrow">Твой результат</span>
+
+      <div class="ring" style="--percent:${percent}%">
+        <div class="ring-inner">${percent}%</div>
+      </div>
+
+      <h2>${title}</h2>
+      <p>Ты угадал(а) ${matches} из ${questions.length}
+      ответов Каниет.</p>
+
+      <div class="breakdown">
+        <h3>По темам</h3>
+        ${Object.entries(categories).map(([name, data]) => `
+          <div class="row">
+            <span>${name}</span>
+            <strong>${data.matches} / ${data.total}</strong>
+          </div>
+        `).join("")}
+      </div>
+
+      <details>
+        <summary>Посмотреть ответы</summary>
+        ${questions.map((q, i) => `
+          <div class="review">
+            <strong>${i + 1}. ${q.text}</strong>
+            <p class="small">
+              ${answers[i] === reference[i] ? "Совпало" : "Разные ответы"}<br>
+              Твой ответ — ${q.answers[answers[i]]}<br>
+              Ответ Каниет — ${q.answers[reference[i]]}
+            </p>
+          </div>
+        `).join("")}
+      </details>
+
+      <p class="small">
+        Процент показывает совпадение ответов в этом тесте.
+        Он не измеряет дружбу, любовь или ценность человека.
+      </p>
+
+      <button class="btn" onclick="start('quiz')">Пройти заново ↻</button>
+      <button class="back" onclick="home()">На главную</button>
+    </section>
+  `);
+}
+
+function readLink() {
+  const value = new URLSearchParams(location.hash.slice(1)).get("answers");
+
+  reference = value && /^[0-3]{15}$/.test(value)
+    ? value.split("").map(Number)
+    : null;
+}
+
+window.addEventListener("hashchange", () => {
+  readLink();
+  home();
+});
+
+readLink();
 home();
 </script>
 </body>
